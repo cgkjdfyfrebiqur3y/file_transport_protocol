@@ -43,9 +43,3 @@ class TransportHandler(socketserver.BaseRequestHandler):
                 wfile.write(rq)
 
         print(f"Saved: {filepath}")
-
-
-if __name__ == "__main__":
-    with socketserver.ThreadingTCPServer((HOST, PORT), TransportHandler) as server:
-        print(f"Listening on {HOST}:{PORT}")
-        server.serve_forever()
